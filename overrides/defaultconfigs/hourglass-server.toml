@@ -1,0 +1,23 @@
+# Restaurant Survival: 30-minute daytime and 10-minute nighttime.
+# Hourglass server config; copied into each newly created world's serverconfig folder.
+
+[time]
+daySpeed = 0.36
+nightSpeed = 0.9166666667
+
+[time.effects]
+weatherEffect = "SLEEPING"
+randomTickEffect = "NEVER"
+baseRandomTickSpeed = 3
+potionEffect = "NEVER"
+hungerEffect = "NEVER"
+blockEntityEffect = "NEVER"
+
+[sleep]
+enableSleepFeature = true
+sleepSpeedMax = 110.0
+sleepSpeedMin = 1.0
+sleepSpeedAll = -1.0
+sleepSpeedCurve = 0.3
+clearWeatherOnWake = true
+displayBedClock = true
