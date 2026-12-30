@@ -11,21 +11,74 @@
   "manifestType": "minecraftModpack",
   "manifestVersion": 1,
   "name": "Restaurant Survival",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "yourmuse21",
   "files": [
-    { "projectID": 1471589, "fileID": 8630046, "required": true },
-    { "projectID": 388172, "fileID": 7553267, "required": true },
-    { "projectID": 398521, "fileID": 8765179, "required": true },
-    { "projectID": 415438, "fileID": 4950345, "required": true },
-    { "projectID": 885449, "fileID": 4889101, "required": true },
-    { "projectID": 359540, "fileID": 7197928, "required": true },
-    { "projectID": 531761, "fileID": 8969708, "required": true },
-    { "projectID": 231484, "fileID": 6975915, "required": true },
-    { "projectID": 238222, "fileID": 7391695, "required": true },
-    { "projectID": 538214, "fileID": 5118729, "required": true },
-    { "projectID": 790626, "fileID": 9309378, "required": true },
-    { "projectID": 429235, "fileID": 4810975, "required": true }
+    {
+      "projectID": 1471589,
+      "fileID": 8630046,
+      "required": true
+    },
+    {
+      "projectID": 388172,
+      "fileID": 7553267,
+      "required": true
+    },
+    {
+      "projectID": 398521,
+      "fileID": 8765179,
+      "required": true
+    },
+    {
+      "projectID": 415438,
+      "fileID": 4950345,
+      "required": true
+    },
+    {
+      "projectID": 885449,
+      "fileID": 4889101,
+      "required": true
+    },
+    {
+      "projectID": 359540,
+      "fileID": 7197928,
+      "required": true
+    },
+    {
+      "projectID": 531761,
+      "fileID": 8969708,
+      "required": true
+    },
+    {
+      "projectID": 231484,
+      "fileID": 6975915,
+      "required": true
+    },
+    {
+      "projectID": 238222,
+      "fileID": 7391695,
+      "required": true
+    },
+    {
+      "projectID": 538214,
+      "fileID": 5118729,
+      "required": true
+    },
+    {
+      "projectID": 790626,
+      "fileID": 9032601,
+      "required": true
+    },
+    {
+      "projectID": 429235,
+      "fileID": 4810975,
+      "required": true
+    },
+    {
+      "projectID": 511172,
+      "fileID": 4834578,
+      "required": true
+    }
   ],
   "overrides": "overrides"
 }
