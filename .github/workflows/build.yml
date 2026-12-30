@@ -17,8 +17,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("manifest.json")
-          data = json.loads(p.read_text(encoding="utf-8"))
+          data = json.loads(Path("manifest.json").read_text(encoding="utf-8"))
           assert data["manifestType"] == "minecraftModpack"
           assert data["minecraft"]["version"] == "1.20.1"
           assert data["files"], "No mod files listed"
@@ -26,11 +25,11 @@ jobs:
           PY
       - name: Create importable ZIP
         run: |
-          mkdir -p dist/Restaurant-Survival
-          cp manifest.json README_RU.md dist/Restaurant-Survival/
-          if [ -d overrides ]; then cp -r overrides dist/Restaurant-Survival/; fi
+          mkdir -p dist/overrides
+          cp manifest.json README_RU.md dist/
+          cp -r overrides/. dist/overrides/ 2>/dev/null || true
           cd dist
-          zip -r Restaurant-Survival-1.0.0.zip Restaurant-Survival
+          zip -r Restaurant-Survival-1.0.0.zip manifest.json README_RU.md overrides
       - name: Upload ZIP artifact
         uses: actions/upload-artifact@v4
         with:
