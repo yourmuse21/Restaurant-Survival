@@ -1,0 +1,40 @@
+name: Build modpack
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate manifest
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("manifest.json")
+          data = json.loads(p.read_text(encoding="utf-8"))
+          assert data["manifestType"] == "minecraftModpack"
+          assert data["minecraft"]["version"] == "1.20.1"
+          assert data["files"], "No mod files listed"
+          print(f"Manifest OK: {len(data['files'])} mod files")
+          PY
+      - name: Create importable ZIP
+        run: |
+          mkdir -p dist/Restaurant-Survival
+          cp manifest.json README_RU.md dist/Restaurant-Survival/
+          if [ -d overrides ]; then cp -r overrides dist/Restaurant-Survival/; fi
+          cd dist
+          zip -r Restaurant-Survival-1.0.0.zip Restaurant-Survival
+      - name: Upload ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Restaurant-Survival-1.0.0
+          path: dist/Restaurant-Survival-1.0.0.zip
+          if-no-files-found: error
+          retention-days: 30
